@@ -1,15 +1,17 @@
-# Volume Control Wiki
-
 Welcome to the Volume Control wiki! This is mainly intended for users who want to build their own addons, but it may be helpful to others as well.
 
 Simple, expandable hotkey application for Windows that adds customizable hotkeys mainly focused around controlling the volume of specific applications instead of the system volume.  
 
-## Addon Development
+# Addon Development
 Addons are written in C# with .NET Core 6 - you don't need any previous experience with C# in order to create addons, but this is not a tutorial for learning C#.  
 You are legally allowed to create and redistribute addons so long as you comply with the terms of the [GPLv3](https://github.com/radj307/volume-control/blob/main/LICENSE) license - You must make the full source code available along with any redistributed binaries (`.dll`s in this case) without any terms or conditions.  
 
-### Pre-Requisites
-You'll need a copy of the Volume Control SDK, which is distributed through github actions.  
+## Pre-Requisites
+
+While the only actual requirement for making addons is the SDK, specific types, methods, and functions will require additional packages from nuget.  
+
+### Volume Control SDK
+The SDK is primarily distributed through the *artifacts* system in github actions workflows.  
  1. On the [Actions](https://github.com/radj307/volume-control/actions) tab and find the most recent successful run of the 'Generate Release' action.
     ![image](https://user-images.githubusercontent.com/1927798/169680680-a3c318b6-0de1-4f0b-b5ce-f7f553103af1.png)  
     Click on the title: ![image](https://user-images.githubusercontent.com/1927798/169680696-895c2cc2-711b-47d8-a522-483a0fe30435.png)
@@ -17,9 +19,21 @@ You'll need a copy of the Volume Control SDK, which is distributed through githu
     ![image](https://user-images.githubusercontent.com/1927798/169680760-13e79e2c-5161-4217-90c3-5bac5f5afc67.png)
  3. Extract the archive to a location of your choice; keep the filepath handy for later.  
     You should now have these files *(this may or may not be accurate in future versions)* located somewhere:  
-    ![image](https://user-images.githubusercontent.com/1927798/169680790-d383dc96-983c-4b1d-94e5-a77507bda1a5.png)
+    ![image](https://user-images.githubusercontent.com/1927798/169680790-d383dc96-983c-4b1d-94e5-a77507bda1a5.png)  
 
-### Environment Setup
+#### A Note on File Extensions
+
+The actual files included in the SDK may change from version to version as code is organized and re-organized.  
+
+| Extension | Purpose                                                                                                         |
+|-----------|-----------------------------------------------------------------------------------------------------------------|
+| `.dll`    | Contains the source code and references needed to use it.<br/>This is the bare minimum required to make addons. |
+| `.pdb`    | Contains debugging symbols, which allow you to use the debugger to step through code contained within the DLL.  |
+| `.xml`    | Contains API documentation used by Visual Studio intellisense to provide inline documentation & suggestions.    |
+
+When using the SDK, keep files with the same filename *(not extension, somewhat obviously)* in the same directory to receive the benefits from each.
+
+## Environment Setup
 This assumes you're using Visual Studio with the .NET/C# workload installed.  
 
  1. Create a new .NET Core 6 Class Library type solution, and name it whatever you want.  
@@ -33,6 +47,8 @@ This assumes you're using Visual Studio with the .NET/C# workload installed.
  4. R+Click on your `.csproj` file and click **Properties**. In the property pages, change the **Target OS** to **Windows**:  
     ![image](https://user-images.githubusercontent.com/1927798/169683966-573f9c1c-4971-4304-a8b5-c01c931af5c2.png)
  5. You are now able to create custom addons for Volume Control.  
+
+## Writing an Addon
 
 Here's an example of an addon that adds a hotkey action named 'Custom Action' that writes a message to the log when triggered.  
 ```csharp
@@ -71,7 +87,7 @@ You can find the full code example [here](https://github.com/radj307/volume-cont
 
 **[API Documentation](https://github.com/radj307/volume-control/wiki/API-Documentation)**
 
-### Loading Your Addon
+## Loading Your Addon
 Addons must be located within this directory:  
 `C:\Users\<USERNAME>\AppData\Local\radj307\Addons`
 
@@ -80,6 +96,10 @@ Assuming you have logging enabled, you will now be able to see messages related 
 ![image](https://user-images.githubusercontent.com/1927798/169681684-f41649d3-49c0-4c33-aaf3-5454de4dfdad.png)
 
 Note that any users of your redistributed addons must also place this file in the same location, so if you're writing installation instructions be sure to include that.
+
+#### What about the SDK DLLs?
+
+The main program has these integrated inside of the `.exe` to facilitate a single-file release; all this is to say, once your addon is complete you don't need to include them anywhere, they are simply to allow Visual Studio to 'see' them.
 
 ## Publishing Addons
 Once you've got your shiny new addon, you may want to distribute it to share your work.  
