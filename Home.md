@@ -4,14 +4,6 @@ Welcome to the Volume Control wiki! This is mainly intended for users who want t
 
 Simple, expandable hotkey application for Windows that adds customizable hotkeys mainly focused around controlling the volume of specific applications instead of the system volume.  
 
-## Terminology
-A brief list of terminology used throughout the program:
-
-| Term     | Description                                                                                        ||
-|----------|----------------------------------------------------------------------------------------------------|---|
-| Device   | Audio devices, also known as *Audio Endpoints*. | ![image](https://user-images.githubusercontent.com/1927798/169676220-ce19fd69-a959-4142-9e85-62e0e46b1d20.png) |
-| Session  | This is the audio session associated with a running process. These are visible in the audio mixer. | ![image](https://user-images.githubusercontent.com/1927798/169676229-0c23e402-b560-40cf-855e-44785e947c54.png) |
-
 ## Addon Development
 Addons are written in C# with .NET Core 6 - you don't need any previous experience with C# in order to create addons, but this is not a tutorial for learning C#.  
 You are legally allowed to create and redistribute addons so long as you comply with the terms of the [GPLv3](https://github.com/radj307/volume-control/blob/main/LICENSE) license - You must make the full source code available along with any redistributed binaries (`.dll`s in this case) without any terms or conditions.  
