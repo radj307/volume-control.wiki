@@ -65,6 +65,8 @@ namespace VolumeControl.TestAddon
 }
 ```
 
+You can find the full code example [here](https://github.com/radj307/volume-control.TestAddon).
+
 **[API Documentation](https://github.com/radj307/volume-control/wiki/API-Documentation)**
 
 ### Loading an Addon in Volume Control
