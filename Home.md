@@ -22,12 +22,10 @@ You'll need a copy of the Volume Control SDK, which is distributed through githu
 ### Environment Setup
 This assumes you're using Visual Studio with the .NET/C# workload installed.  
 
-When you see *italicized text* in this section, it means that the text can be swapped out for your own objects, names, or text.  
-
- 1. Create a new .NET Core 6 Class Library type solution named *VolumeControl.TestAddon*.  
+ 1. Create a new .NET Core 6 Class Library type solution, and name it whatever you want. 
     ![image](https://user-images.githubusercontent.com/1927798/169677073-716d9c3b-5928-4414-8985-3dc22a79c160.png)  
     ![image](https://user-images.githubusercontent.com/1927798/169677083-622c7461-11bb-4b57-8eeb-664ced0fde6f.png)  
- 2. In the solution explorer, expand the *VolumeControl.TestAddon* project and R+Click on the **Dependencies** entry, then select any of the **Add ... Reference** options.   
+ 2. In the solution explorer, expand your new project and R+Click on the **Dependencies** entry, then select any of the **Add ... Reference** options.   
     ![image](https://user-images.githubusercontent.com/1927798/169680877-f5a0b8dc-153b-46bd-b566-3e25c6af01b4.png)
  3. Click on the **Browse** tab & add the DLLs from the sdk you downloaded earlier using the **Browse** button at the bottom.  
     ![image](https://user-images.githubusercontent.com/1927798/169681046-b9b1d092-8500-42d7-a587-3f75a5f3698c.png)  
@@ -66,3 +64,12 @@ namespace VolumeControl.TestAddon
     }
 }
 ```
+
+### Loading an Addon in Volume Control
+Addons must be located within this directory:  
+`C:\Users\<USERNAME>\AppData\Local\radj307\Addons`
+
+To check if your addon was loaded, launch VolumeControl and click on the **Settings** tab. Find the **Filter** dropdown in the log settings area, and enable `DEBUG` messages by checking the box.  
+Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and located next to the executable)*  
+![image](https://user-images.githubusercontent.com/1927798/169681684-f41649d3-49c0-4c33-aaf3-5454de4dfdad.png)
+
