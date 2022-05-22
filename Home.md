@@ -22,7 +22,7 @@ You'll need a copy of the Volume Control SDK, which is distributed through githu
 ### Environment Setup
 This assumes you're using Visual Studio with the .NET/C# workload installed.  
 
- 1. Create a new .NET Core 6 Class Library type solution, and name it whatever you want. 
+ 1. Create a new .NET Core 6 Class Library type solution, and name it whatever you want.  
     ![image](https://user-images.githubusercontent.com/1927798/169677073-716d9c3b-5928-4414-8985-3dc22a79c160.png)  
     ![image](https://user-images.githubusercontent.com/1927798/169677083-622c7461-11bb-4b57-8eeb-664ced0fde6f.png)  
  2. In the solution explorer, expand your new project and R+Click on the **Dependencies** entry, then select any of the **Add ... Reference** options.   
@@ -30,7 +30,9 @@ This assumes you're using Visual Studio with the .NET/C# workload installed.
  3. Click on the **Browse** tab & add the DLLs from the sdk you downloaded earlier using the **Browse** button at the bottom.  
     ![image](https://user-images.githubusercontent.com/1927798/169681046-b9b1d092-8500-42d7-a587-3f75a5f3698c.png)  
     Once you're done, click **OK**.
- 4. You are now able to create custom addons for Volume Control.  
+ 4. R+Click on your `.csproj` file and click **Properties**. In the property pages, change the **Target OS** to **Windows**:  
+    ![image](https://user-images.githubusercontent.com/1927798/169683966-573f9c1c-4971-4304-a8b5-c01c931af5c2.png)
+ 5. You are now able to create custom addons for Volume Control.  
 
 Here's an example of an addon that adds a hotkey action named 'Custom Action' that writes a message to the log when triggered.  
 ```csharp
