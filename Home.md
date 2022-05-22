@@ -65,11 +65,13 @@ namespace VolumeControl.TestAddon
 }
 ```
 
+**[API Documentation](https://github.com/radj307/volume-control/wiki/API-Documentation)**
+
 ### Loading an Addon in Volume Control
 Addons must be located within this directory:  
 `C:\Users\<USERNAME>\AppData\Local\radj307\Addons`
 
 To check if your addon was loaded, launch VolumeControl and click on the **Settings** tab. Find the **Filter** dropdown in the log settings area, and enable `DEBUG` messages by checking the box.  
-Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and located next to the executable)*  
+Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and is located next to the executable)*  
 ![image](https://user-images.githubusercontent.com/1927798/169681684-f41649d3-49c0-4c33-aaf3-5454de4dfdad.png)
 
