@@ -67,3 +67,5 @@ namespace VolumeControl.TestAddon
 }
 ```
 
+Most of the API is documented inline using XML docs; so in most cases you can use intellisense to navigate through the available APIs.
+
