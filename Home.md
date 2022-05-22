@@ -71,11 +71,20 @@ You can find the full code example [here](https://github.com/radj307/volume-cont
 
 **[API Documentation](https://github.com/radj307/volume-control/wiki/API-Documentation)**
 
-### Loading an Addon in Volume Control
+### Loading Your Addon
 Addons must be located within this directory:  
 `C:\Users\<USERNAME>\AppData\Local\radj307\Addons`
 
 To check if your addon was loaded, launch VolumeControl and click on the **Settings** tab. Find the **Filter** dropdown in the log settings area, and enable `DEBUG` messages by checking the box.  
 Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and is located next to the executable)*  
 ![image](https://user-images.githubusercontent.com/1927798/169681684-f41649d3-49c0-4c33-aaf3-5454de4dfdad.png)
+
+Note that any users of your redistributed addons must also place this file in the same location, so if you're writing installation instructions be sure to include that.
+
+## Publishing Addons
+Once you've got your shiny new addon, you may want to distribute it to share your work.  
+To encourage this, I've created an official repository for third-party addons [here](https://github.com/radj307/volume-control.Addons).  
+
+**Note: When uploading your addon to github, be sure to use the GPLv3 license, or a legally compatible alternative.**
+
 
