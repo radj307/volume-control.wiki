@@ -52,8 +52,6 @@ This assumes you're using Visual Studio with the .NET/C# workload installed.
 
 ## Writing an Addon
 
-Note that for hotkey action addons, the `ActionName` property cannot conflict with any other names or it won't be loaded.
-
 Here's an example of an addon that adds a hotkey action named 'Custom Action' that writes a message to the log when triggered.  
 ```csharp
 using System.ComponentModel;
@@ -66,8 +64,7 @@ namespace VolumeControl.TestAddon
     [ActionAddon(nameof(TestActionAddon))] //< This is required for all addon classes that should be loaded.
     public class TestActionAddon
     {
-        // Here, we make a lambda that allows us to use `API` instead of `VCAPI.Default` every time we call it.
-        //  `VCAPI` is a static global API exposed to all addons through the static VCAPI.Default property.
+        // Here we use a static property to shorten the 
         private static VCAPI API => VCAPI.Default;
 
         // This is the global logging object, which can be accessed through the static VCAPI.Log property.
@@ -83,6 +80,9 @@ namespace VolumeControl.TestAddon
             Log.Debug($"Successfully triggered addon method {nameof(CustomAction)}!",
                       $"Currently selected session name: '{API.AudioAPI.SelectedSession?.ProcessName}'");
         }
+
+        [HotkeyAction("My Action Name")]
+        public void CustomAction2(object? sender, Handled)
     }
 }
 ```
@@ -99,7 +99,13 @@ To check if your addon was loaded, launch VolumeControl and click on the **Setti
 Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and is located next to the executable)*  
 ![image](https://user-images.githubusercontent.com/1927798/169681684-f41649d3-49c0-4c33-aaf3-5454de4dfdad.png)
 
-Note that any users of your redistributed addons must also place this file in the same location, so if you're writing installation instructions be sure to include that.
+Note that any users of your redistributed addons must also place this file in the same location, so if you're writing installation instructions be sure to include that.  
+
+#### Using Hotkey Action Addons
+
+ 1. Enable *Advanced Hotkeys* on the **Settings** tab.
+ 2. On the **Hotkeys** tab, open the dropdown box under the *Action* column of any hotkey.
+ 3. You can now select your custom action in the list.
 
 #### What about the SDK DLLs?
 
