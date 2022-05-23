@@ -91,9 +91,14 @@ You can find the full code example [here](https://github.com/radj307/volume-cont
 
 **[API Documentation](https://github.com/radj307/volume-control/wiki/API-Documentation)**
 
+## Building Your Addon
+
+Change the VS Configuration to **Release**, then build the solution. *(Ctrl+Shift+B)*  
+You'll be able to find your `.dll` in the `<SOLUTION>/<PROJECT>/bin/Release/net6.0-windows/<PROJECT>.dll`
+
 ## Loading Your Addon
-Addons must be located within this directory:  
-`C:\Users\<USERNAME>\AppData\Local\radj307\Addons`
+Addons must be located within this directory, or in a subdirectory of this directory:  
+`C:\Users\<USERNAME>\AppData\Local\radj307\Addons`  
 
 To check if your addon was loaded, launch VolumeControl and click on the **Settings** tab. Find the **Filter** dropdown in the log settings area, and enable `DEBUG` messages by checking the box.  
 Assuming you have logging enabled, you will now be able to see messages related to addons in the log file. *(by default, this is named `volumecontrol.log` and is located next to the executable)*  
