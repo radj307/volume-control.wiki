@@ -52,6 +52,8 @@ This assumes you're using Visual Studio with the .NET/C# workload installed.
 
 ## Writing an Addon
 
+Note that for hotkey action addons, the `ActionName` property cannot conflict with any other names or it won't be loaded.
+
 Here's an example of an addon that adds a hotkey action named 'Custom Action' that writes a message to the log when triggered.  
 ```csharp
 using System.ComponentModel;
