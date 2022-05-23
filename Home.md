@@ -45,8 +45,10 @@ This assumes you're using Visual Studio with the .NET/C# workload installed.
     ![image](https://user-images.githubusercontent.com/1927798/169681046-b9b1d092-8500-42d7-a587-3f75a5f3698c.png)  
     Once you're done, click **OK**.
  4. R+Click on your `.csproj` file and click **Properties**. In the property pages, change the **Target OS** to **Windows**:  
-    ![image](https://user-images.githubusercontent.com/1927798/169683966-573f9c1c-4971-4304-a8b5-c01c931af5c2.png)
+    ![image](https://user-images.githubusercontent.com/1927798/169683966-573f9c1c-4971-4304-a8b5-c01c931af5c2.png)  
+    Press *Ctrl+S* to save the project file, then close the tab.
  5. You are now able to create custom addons for Volume Control.  
+    Add `using VolumeControl;` to the first line, and you'll be able to use Visual Studio's autocomplete for the rest.
 
 ## Writing an Addon
 
