@@ -2,6 +2,10 @@ Welcome to the Volume Control wiki! This is mainly intended for users who want t
 
 Simple, expandable hotkey application for Windows that adds customizable hotkeys mainly focused around controlling the volume of specific applications instead of the system volume.  
 
+# API Documentation
+
+Automatically generated API Documentation can be found on the [github pages site](https://radj307.github.io/volume-control/).
+
 # Addon Development
 Addons are written in C# with .NET Core 6 - you don't need any previous experience with C# in order to create addons, but this is not a tutorial for learning C#.  
 You are legally allowed to create and redistribute addons so long as you comply with the terms of the [GPLv3](https://github.com/radj307/volume-control/blob/main/LICENSE) license - You must make the full source code available along with any redistributed binaries (`.dll`s in this case) without any terms or conditions.  
