@@ -24,11 +24,16 @@ This is the simplest way for a complete beginner to get started; if you're alrea
 The `VolumeControl/Localization` directory contains translation configuration files that are responsible for providing translated strings to Volume Control. Each translation config file should contain translated strings for exactly **ONE** (1) language.  
 Translation configs can be in either JSON or YAML format, but JSON is preferred. Don't worry if you aren't familiar with JSON files, you don't need to know anything about them to provide translations *(but it will help with understanding the instructions)*.
 
+Addons can also define translations for the hotkey actions that they implement.
+
 ## File Naming Conventions
 
 Translation config files must be named `<LOCALE_ID>.loc.json`, where `<LOCALE_ID>` is the 2-character [ISO 639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) of the language defined within that file. You're probably already familiar with the locale ID of your language as you've probably seen it in other places before. If you're unsure, or just double-checking, you can find the code associated with your language under the `639-1` column of [this table on wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).  
 
 For example, the locale ID of English is `en`, so the `en.loc.json` file contains translations for the English language.
+
+Addon translation configs should append a dash followed by a descriptive name to the locale ID, for example: `en-HotkeyActions.loc.json`.  
+Only translation configs in addons may use this naming convention, however.
 
 ## String "Paths"
 
