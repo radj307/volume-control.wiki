@@ -16,24 +16,32 @@ This is the simplest way for a complete beginner to get started; if you're alrea
     If it doesn't open automatically, you can find your fork at this URL:  
     `https://github.com/<YOUR_GITHUB_USERNAME>/volume-control`  
  4. Press the period key (`.`/`>`) to open Github's browser-based version of VS Code *(referred to from here on as the "editor")*.
- 5. In the **Explorer** tab, navigate to `VolumeControl/Localization`.  
-    ![](https://i.imgur.com/799CQAo.png)  
+ 5. In the **Explorer** tab, navigate to `VolumeControl/Localization`, and `VolumeControl.HotkeyActions/Localization`.  
+    ![](https://i.imgur.com/xHXpDVB.png)
+    
 
 # File Format
 
-The `VolumeControl/Localization` directory contains translation configuration files that are responsible for providing translated strings to Volume Control. Each translation config file should contain translated strings for exactly **ONE** (1) language.  
-Translation configs can be in either JSON or YAML format, but JSON is preferred. Don't worry if you aren't familiar with JSON files, you don't need to know anything about them to provide translations *(but it will help with understanding the instructions)*.
+| Directory                                  | Description                                   | File Naming Convention               |
+|--------------------------------------------|-----------------------------------------------|--------------------------------------|
+| `VolumeControl/Localization`               | Translations for the main application.        | `<LOCALE_ID>.loc.json`               |
+| `VolumeControl.HotkeyActions/Localization` | Translations for the built-in hotkey actions. | `<LOCALE_ID>-HotkeyActions.loc.json` |
 
-Addons can also define translations for the hotkey actions that they implement.
+Translation configs are in JSON format. Don't worry if you aren't familiar with JSON files, you don't need to know anything about them to provide translations if you follow this guide.  
+
+Each translation config file should contain translated strings for exactly **ONE** (1) language. Don't define multiple languages in the same file!
+
+**User-Created Addons** can also define translations. This is discussed in more detail [in the addon development guide](https://radj307.github.io/volume-control/html/md_docs__addon_development.html).
 
 ## File Naming Conventions
 
-Translation config files must be named `<LOCALE_ID>.loc.json`, where `<LOCALE_ID>` is the 2-character [ISO 639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) of the language defined within that file. You're probably already familiar with the locale ID of your language as you've probably seen it in other places before. If you're unsure, or just double-checking, you can find the code associated with your language under the `639-1` column of [this table on wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).  
+**Application Translation Configs** must be named `<LOCALE_ID>.loc.json`, where `<LOCALE_ID>` is the 2-character [ISO 639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) of the language defined within that file. You're probably already familiar with the locale ID of your language as you've probably seen it in other places before.  
+If you're unsure, or just double-checking, you can find the code associated with your language under the **`639-1`** column of [this table on wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).  
 
 For example, the locale ID of English is `en`, so the `en.loc.json` file contains translations for the English language.
 
-Addon translation configs should append a dash followed by a descriptive name to the locale ID, for example: `en-HotkeyActions.loc.json`.  
-Only translation configs in addons may use this naming convention, however.
+**Hotkey Action Translation Configs** must be named `<LOCALE_ID>-HotkeyActions.loc.json`, where `<LOCALE_ID>` is the same 2-character language code as the one discussed above.
+
 
 ## String "Paths"
 
@@ -72,8 +80,17 @@ Removing a translated string is fairly self-explanatory; simply delete the secti
 
 # Create a New Translation
 
+There are 3 main steps to creating a new translation. Each step is described in detail below.  
+ 1. [Create a new translation config for the main application.](#step-1-create-a-new-translation-config-for-the-main-application)
+ 2. [Create a new translation config for the default hotkey actions.](#step-2-create-a-new-translation-config-for-the-default-hotkey-actions)
+ 3. [Mark the new files as embedded resources.](#step-3-mark-the-new-files-as-embedded-resources)
+
+#### Step 1: Create a new translation config for the main application.
+
+In this step, you'll be translating strings used throughout the application.
+
  1. Create a new file in the `VolumeControl/Localization` directory *(R+Click ➔ New File)*.  
-    Make sure you follow the [File Naming Conventions](#file-naming-conventions)!
+    Make sure you follow the [File Naming Conventions](#file-naming-conventions) for **Application Translation Configs**!
  2. Copy the contents of the `en.loc.json` file into the new file.
  3. Using the find & replace tool *(CTRL+F ➔ Click on the arrow icon)*,
     search for `English (US/CA)` and replace it with the name of your language.
@@ -83,9 +100,48 @@ Removing a translated string is fairly self-explanatory; simply delete the secti
     > `"Are you sure you want to delete hotkey ${ID}?\n\n- 'Yes'     Delete the hotkey.\n- 'No'      Do not delete the hotkey.\n- 'Cancel'  Don't show this again. (Press again to delete)\n"`  
     > When changing these entries, be sure to use the correct number of spaces to preserve the alignment!
 
+#### Step 2: Create a new translation config for the default hotkey actions.
+
+In this step, you'll be translating strings used by the default hotkey actions.
+
+ 1. Create a new file in the `VolumeControl.HotkeyActions/Localization` directory *(R+Click ➔ New File)*.  
+    Make sure you follow the [File Naming Conventions](#file-naming-conventions) for **Hotkey Action Translation Configs**!
+ 2. Copy the contents of the `en-HotkeyActions.loc.json` file into the new file.
+ 3. Using the find & replace tool *(CTRL+F ➔ Click on the arrow icon)*,
+    search for `English (US/CA)` and replace it with the name of your language.
+ 4. Go through each english string and replace it with the equivalent string in your language.  
+    > Again, make sure you preserve special characters such as newlines (`\n`), tabs (`\t`), and macros (`${ID}`), or the translated string will not appear correctly.
+
+#### Step 3: Mark the new files as embedded resources.
+
+This is the last step in creating a new translation, and it is also the easiest. You need to add 4 lines in 2 different files.
+
+ 1. Open `VolumeControl/VolumeControl.csproj`:  
+    ![image-showing-where-VolumeControl.csproj-is](https://github.com/radj307/volume-control/assets/1927798/69525664-5536-4031-bcac-8e9aa14c28e7)
+ 2. Scroll down to find an `<ItemGroup>` element with a long list of entries that look like `<None Remove="..." />`.   
+    > Add a new line at ***Line #1*** in the below image, and type the name of your new translation config file:  
+    > `<None Remove="Localization\<LOCALE_ID>.loc.json" />`  
+    > Add a new line at ***Line #2*** in the below image, and type the name of your new translation config file again:  
+    > `<EmbeddedResource Include="Localization\<LOCALE_ID>.loc.json" />`  
+    > ![image-showing-where-line1-and-line2-are-in-VolumeControl.csproj](https://github.com/radj307/volume-control/assets/1927798/b404b855-5114-4483-9fef-e160e092fce1)
+ 3. Save and close `VolumeControl/VolumeControl.csproj`.
+ 4. Open `VolumeControl.HotkeyActions/VolumeControl.HotkeyActions.csproj`:  
+    ![image-showing-where-VolumeControl.HotkeyActions.csproj-is](https://github.com/radj307/volume-control/assets/1927798/31e2f328-520a-4e2e-82a7-f6a99d4ff63e)
+ 5. Again, scroll down to find an `<ItemGroup>` element with a list of entries that look like `<None Remove="..." />`  
+    > Add a new line at ***Line #1*** in the below image, and type the name of your new translation config file:  
+    > `<None Remove="Localization\<LOCALE_ID>-HotkeyActions.loc.json" />`  
+    > Add a new line at ***Line #2*** in the below image, and type the name of your new translation config file again:  
+    > `<EmbeddedResource Include="Localization\<LOCALE_ID>-HotkeyActions.loc.json" />`  
+    > ![image-showing-where-line1-and-line2-are-in-VolumeControl.HotkeyActions.csproj](https://github.com/radj307/volume-control/assets/1927798/a2cf5978-8059-4305-a32e-28f539887955)
+ 6. Save and close `VolumeControl.HotkeyActions/VolumeControl.HotkeyActions.csproj`.  
+
+You've successfully created a new translation and embedded it in the application!  
+All that's left now is to push your changes and submit a pull request.
+
+
 # Push Your Changes
 
-Changes that you make in the editor will not appear in your forked repository until you **push** them.
+Changes that you make in the editor will not appear in your forked repository until you **push** them.  
 
  1. Switch to the **SOURCE CONTROL** tab in the editor.
  2. Enter a brief description of the changes you've made in the **Message** field, such as *"Added support for X language"* or *"Changed `Some.Path` to `SomeString`"*. This description is relative to whichever file(s) you've edited/created, so keep it brief and don't worry about context.
@@ -96,7 +152,8 @@ Your forked repository will now contain your changes, and you're ready to submit
 # Submit a Pull Request
 
 Pull Requests (PRs) are Github's way of pushing changes across forked repositories. By submitting a pull request, you can contribute to Volume Control directly, and your Github username and picture *(if you have one)* will appear in the **Contributors** section of the main repository:  
-![](https://i.imgur.com/au6O6ow.png)
+![image](https://github.com/radj307/volume-control/assets/1927798/fe81f315-bc01-44ea-8c00-8fcfb5fa6682)
+
 
  1. Open https://github.com/radj307/volume-control/pulls in your browser of choice.
  2. Click **New pull request**.  
@@ -111,4 +168,5 @@ You're all done! The developers will review your pull request and merge the chan
 
 ## Updating a Pull Request
 
-If the developers ask you to make changes to your pull request before merging it, you can do this by simply pushing the changes to your forked repository as described in [Pushing Your Changes](#pushing-your-changes). No further action is required on your part to update the PR as this happens automatically.
+If the developers ask you to make changes to your pull request before merging it into the main repository, ***Don't close your existing pull request!***  
+All you have to do to update your existing pull request is [push more changes](#pushing-your-changes). Your pull request will automatically be updated and no further action is required.  
