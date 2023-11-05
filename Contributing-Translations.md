@@ -18,7 +18,7 @@ This is the simplest way for a complete beginner to get started; if you're alrea
  4. Press the period key (`.`/`>`) to open Github's browser-based version of VS Code *(referred to from here on as the "editor")*.
  5. In the **Explorer** tab, navigate to `VolumeControl/Localization`, and `VolumeControl.HotkeyActions/Localization`.  
     ![](https://i.imgur.com/xHXpDVB.png)
-    
+
 
 # File Format
 
