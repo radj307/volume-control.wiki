@@ -39,7 +39,7 @@ If you're unsure, or just double-checking, you can find the code associated with
 
 For example, the locale ID of English is `en`, so the `en.loc.json` file contains translations for the English language.
 
-**Hotkey Action Translation Configs** must be named `<LOCALE_ID>-HotkeyActions.loc.json`, where `<LOCALE_ID>` is the same 2-character language code as the one discussed above.
+**Hotkey Action Translation Configs** must be named `<LOCALE_ID>-HotkeyActions.loc.json`, where `<LOCALE_ID>` is the same 2-character language code as the one discussed above. This naming convention also applies to translation configs in third-party addons.
 
 
 ## String "Paths"
