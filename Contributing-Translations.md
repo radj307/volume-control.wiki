@@ -1,10 +1,10 @@
-This is intended as a guide for contributors looking to provide language translations for Volume Control. It describes in depth how to edit existing translations, create new translations, and submit pull requests on Github.
+This is intended as an in-depth guide for new translation contributors. It covers the entire process of editing existing translations, creating new ones, forking the repository, and submitting a pull request to get your contribution included in the project.
 
-For a comprehensive overview of how Volume Control implements translations, see the documentation for the localization nuget package we use: [CodingSeb.Localization](https://github.com/codingseb/Localization).
+For more information on the C# library that Volume Control uses to implement localization support, see the documentation for [CodingSeb.Localization](https://github.com/codingseb/Localization).
 
 # Getting Started
 
-This is the simplest way for a complete beginner to get started; if you're already familiar with Github you can use any method that you prefer.
+This is the easiest way for a beginner to get started.
 
  1. Log in to Github and navigate to the [Volume Control](https://github.com/radj307/volume-control) repository in your browser.
  2. Click the **Fork** button.  
@@ -15,10 +15,9 @@ This is the simplest way for a complete beginner to get started; if you're alrea
     
     If it doesn't open automatically, you can find your fork at this URL:  
     `https://github.com/<YOUR_GITHUB_USERNAME>/volume-control`  
- 4. Press the period key (`.`/`>`) to open Github's browser-based version of VS Code *(referred to from here on as the "editor")*.
- 5. In the **Explorer** tab, navigate to `VolumeControl/Localization`, and `VolumeControl.HotkeyActions/Localization`.  
+ 4. When you have your fork of the repo open in your browser, press the period key (`.`/`>`) to open Github's browser-based version of VS Code *(referred to from here on as the "editor")*.
+ 5. Take note of the locations of the `VolumeControl/Localization` & `VolumeControl.HotkeyActions/Localization` directories.  
     ![](https://i.imgur.com/xHXpDVB.png)
-
 
 # File Format
 
@@ -98,7 +97,14 @@ In this step, you'll be translating strings used throughout the application.
     > Make sure you preserve special characters such as newlines (`\n`), tabs (`\t`), and macros (`${ID}`), or the translated string will not appear correctly.  
     > Some entries also make strategic use of spaces to align text across different lines, for example:  
     > `"Are you sure you want to delete hotkey ${ID}?\n\n- 'Yes'     Delete the hotkey.\n- 'No'      Do not delete the hotkey.\n- 'Cancel'  Don't show this again. (Press again to delete)\n"`  
-    > When changing these entries, be sure to use the correct number of spaces to preserve the alignment!
+    > When changing these entries, be sure to use the correct number of spaces to preserve the alignment!  
+    >
+    > Some translation strings are not provided in the English translation config because they aren't necessary:  
+    > ![image](https://github.com/radj307/volume-control/assets/1927798/d3d47235-401c-4a28-a174-22390da3c775)  
+    > If you see an empty section, you can add a translation string to it if your language needs additional context for something:  
+    > ![image](https://github.com/radj307/volume-control/assets/1927798/6cdb4061-4aee-4441-88a6-fa85e3d86aa0)
+
+
 
 #### Step 2: Create a new translation config for the default hotkey actions.
 
