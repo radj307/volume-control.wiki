@@ -12,7 +12,7 @@ There are two ways to change the log filter:
 2. Editing `VolumeControl.json` manually.  
    > **If you used the installer**, press **Win+R** to open the run dialog and enter the following path:  
    > &nbsp;&nbsp;&nbsp;&nbsp;`%LocalAppData%/radj307/VolumeControl/VolumeControl.json`  
-   > **If you use the portable version**, you can find the config file in the same directory as `VolumeControl.exe`.
+   > **If you use the portable version**, the config file is in the same directory as `VolumeControl.exe`.
    > 
    > ⚠️ ***Note:** Before saving your changes, make sure the application isn't running.*  
    > 
