@@ -10,16 +10,25 @@ There are two ways to change the log filter:
 1. Through the application.  
    > In the main window, click **Settings → Event Logging → Filter** and check all of the boxes.
 2. Editing `VolumeControl.json` manually.  
-   > **If you used the installer**, press **Win+R** to open the run dialog and enter the following path:  
-   > &nbsp;&nbsp;&nbsp;&nbsp;`%LocalAppData%/radj307/VolumeControl/VolumeControl.json`  
-   > **If you use the portable version**, the config file is in the same directory as `VolumeControl.exe`.
-   > 
-   > ⚠️ ***Note:** Before saving your changes, make sure the application isn't running.*  
-   > 
-   > To enable all filter levels, find the `LogFilter` line near the bottom and change it to `"ALL"`:  
-   > ```json
-   > "LogFilter": "ALL",
-   > ```
+   **If you used the installer**, press **Win+R** to open the run dialog and enter the following path:  
+   &nbsp;&nbsp;&nbsp;&nbsp;`%LocalAppData%/radj307/VolumeControl/VolumeControl.json`  
+   **If you use the portable version**, the config file is in the same directory as `VolumeControl.exe`.
+   
+   To enable all filter levels, find the `LogFilter` line near the bottom and change it to `"ALL"`:  
+   ```json
+   "LogFilter": "ALL",
+   ```
+   ***Note:** Make sure the application isn't running before saving your changes, or they'll be overwritten.*  
+
+### ⚠️ Posting your Log on GitHub
+1. When posting the contents of your log file on GitHub, please enclose it in a code-block to preserve readability & allow copy/pasting!  
+   *(This happens automatically when you include your log in the issue template for bugs.)*  
+   > You can create a code-block with triple backticks, like this:  
+   > \`\`\`  
+   > \<-- Log contents go here  
+   > \`\`\`  
+   > You can tell if it worked by checking the **Preview** prior to posting.
+2. **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences with `<USERNAME>` prior to posting it.
 
 ## Why aren't all log messages shown all the time?
 In short: performance & readability.  
