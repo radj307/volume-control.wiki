@@ -24,6 +24,8 @@ There are two ways to change the log filter:
 ## Why aren't all log messages shown all the time?
 In short: performance & readability.  
 
+The `DEBUG` & `TRACE` event types cause a large number of write operations and aren't generally useful outside of diagnosing an issue or debugging, so they start disabled.
+
 ## Event Type Reference (6.6.0)
 The EventType enum is a bitfield that is a combination of any of the following values except `0` (`NONE`) and `127` (`ALL`):
 | Event Type | Value |
