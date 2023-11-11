@@ -18,7 +18,7 @@ There are two ways to change the log filter:
    ```json
    "LogFilter": "ALL",
    ```
-   ***Note:** Make sure the application is closed before saving your changes, or they'll be overwritten.*  
+   Make sure the application is closed, *then* save your changes. Otherwise they'll be overwritten.  
 
 > ### ⚠️ Posting your Log on GitHub
 > **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences of it with `<USERNAME>` prior to posting.
