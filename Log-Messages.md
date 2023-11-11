@@ -16,19 +16,18 @@ There are two ways to change the log filter:
    > 
    > ⚠️ ***Note:** Before saving your changes, make sure the application isn't running.*  
    > 
-   > To enable all filter levels, find the `LogFilter` line near the bottom and change it to `127`:  
+   > To enable all filter levels, find the `LogFilter` line near the bottom and change it to `"ALL"`:  
    > ```json
-   > "LogFilter": 127,
+   > "LogFilter": "ALL",
    > ```
 
 ## Why aren't all log messages shown all the time?
 In short: performance & readability.  
 
 ## Event Type Reference (6.6.0)
-The EventType enum is a bitfield that is a combination of any of the following values:
+The EventType enum is a bitfield that is a combination of any of the following values except `0` (`NONE`) and `127` (`ALL`):
 | Event Type | Value |
 |------------|-------|
-| `NONE`     | *`0`* |
 | `DEBUG`    | `1`   |
 | `INFO`     | `2`   |
 | `WARN`     | `4`   |
@@ -36,4 +35,9 @@ The EventType enum is a bitfield that is a combination of any of the following v
 | `CRITICAL` | `16`  |
 | `FATAL`    | `32`  |
 | `TRACE`    | `64`  |
-| `ALL`      | `127` |
+
+Additionally, there are 2 special event types that cannot be combined:
+| Event Type | Value | Reason                              |
+|------------|-------|-------------------------------------|
+| `NONE`     | `0`   | Is the absence of all other values. |
+| `ALL`      | `127` | Is all of the other values combined.|
