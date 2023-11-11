@@ -21,9 +21,9 @@ There are two ways to change the log filter:
    ***Note:** Make sure the application isn't running before saving your changes, or they'll be overwritten.*  
 
 > ### ⚠️ Posting your Log on GitHub
-> **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences of it with `<USERNAME>` prior to posting it.
+> **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences of it with `<USERNAME>` prior to posting.
 >
-> **Please enclose the log in a code-block to preserve readability & allow copy/pasting!**  
+> **Please enclose the log contents in a code-block to preserve readability & allow copy/pasting!**  
 > You can create a code-block with triple backticks like this:  
 > \`\`\`  
 > \<-- Log contents go here  
