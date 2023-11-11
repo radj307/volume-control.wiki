@@ -7,9 +7,9 @@ When including your log file in an issue report, you should enable all event typ
 # Enabling all Log Messages
 
 There are two ways to change the log filter:
-1. Through the application.  
-   > In the main window, click **Settings → Event Logging → Filter** and check all of the boxes.
-2. Editing `VolumeControl.json` manually.  
+1. **Through the application.**  
+   In the main window, click **Settings → Event Logging → Filter** and check all of the boxes.
+2. **Manually editing `VolumeControl.json`.**  
    **If you used the installer**, press **Win+R** to open the run dialog and enter the following path:  
    &nbsp;&nbsp;&nbsp;&nbsp;`%LocalAppData%/radj307/VolumeControl/VolumeControl.json`  
    **If you use the portable version**, the config file is in the same directory as `VolumeControl.exe`.
@@ -20,15 +20,15 @@ There are two ways to change the log filter:
    ```
    ***Note:** Make sure the application isn't running before saving your changes, or they'll be overwritten.*  
 
-### ⚠️ Posting your Log on GitHub
-1. When posting the contents of your log file on GitHub, please enclose it in a code-block to preserve readability & allow copy/pasting!  
-   *(This happens automatically when you include your log in the issue template for bugs.)*  
-   > You can create a code-block with triple backticks, like this:  
-   > \`\`\`  
-   > \<-- Log contents go here  
-   > \`\`\`  
-   > You can tell if it worked by checking the **Preview** prior to posting.
-2. **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences with `<USERNAME>` prior to posting it.
+> ### ⚠️ Posting your Log on GitHub
+> **If you don't want your Windows username to be visible**, use the find & replace tool in your text editor to replace all occurrences of it with `<USERNAME>` prior to posting it.
+>
+> **Please enclose the log in a code-block to preserve readability & allow copy/pasting!**  
+> You can create a code-block with triple backticks like this:  
+> \`\`\`  
+> \<-- Log contents go here  
+> \`\`\`  
+> You can tell if it worked by checking the **Preview** prior to posting.  
 
 ## Why aren't all log messages shown all the time?
 In short: performance & readability.  
