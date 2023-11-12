@@ -5,6 +5,7 @@
 2. Scroll down to the **Artifacts** section, and click on the name of the artifact you want to download.  
    Each artifact corresponds to a different file included in releases of Volume Control.  
    ![image](https://github.com/radj307/volume-control/assets/1927798/18927a75-a421-4e4b-bc4d-22dcd263fe1d)
+3. Extract the archive to find the executable/SDK.
 
 # What are Artifacts
 
