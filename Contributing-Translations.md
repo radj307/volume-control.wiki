@@ -113,6 +113,21 @@ Messages will appear when a translation is displayed in the UI, so if you're deb
 ```
 Not all missing translations are a cause for concern, however. The English translation deliberately leaves out some translations for things like certain tooltips & keyboard key names when the additional information isn't needed by English-speaking users. These are available for other languages that may require more context, or have very long words that can interfere with the application's appearance.
 
+## Testing Translation Configs
+
+If you want to test a translation config prior to submitting it in a PR, you can have Volume Control load it by editing the config file.  
+1. Create a directory to store WIP translation configs, and copy the path *(to the directory, **not** the file(s) in the directory)*.
+2. Add the path to `LocalizationDirectories` in [`VolumeControl.json`](https://github.com/radj307/volume-control/wiki/Where-are-the-Config-&-Log-Files%3F):
+   ```json
+     "LocalizationDirectories": [
+       "X:/Directory/Path"
+     ],
+   ```
+3. Start Volume Control.  
+   Once a directory has been added to `LocalizationDirectories`, you don't need to restart VC after making changes to translation configs in that directory. Instead, just click on the **Reload** button under **Settings** -> **Language**.
+
+*Note:* If you're testing a translation config for a language that is already built in to Volume Control, your custom translation config will be merged with the existing one & overwrite any keys that were already present.
+
 
 # How to Edit an Existing Translation
 
