@@ -2,6 +2,10 @@ This is intended as an in-depth guide for new translation contributors. It cover
 
 For more information on translation config syntax & how localization support works, see the documentation for [radj307.Localization](https://github.com/radj307/Localization).
 
+# Localization.Editor
+
+You can use the *(work-in-progress)* [Localization.Editor](https://github.com/radj307/Localization.Editor) application to edit & create translation configs with a GUI instead of editing the files in a text editor.
+
 
 # Getting Started
 
@@ -24,10 +28,10 @@ Before you start writing anything, you should know a bit about how Volume Contro
 
 # File Format
 
-| Directory                                  | Description                                   | File Naming Convention               |
-|--------------------------------------------|-----------------------------------------------|--------------------------------------|
-| `VolumeControl/Localization`               | Translations for the main application.        | `<LOCALE_ID>.loc.json`               |
-| `VolumeControl.HotkeyActions/Localization` | Translations for the built-in hotkey actions. | `<LOCALE_ID>-HotkeyActions.loc.json` |
+| Directory                                  | Description                                   |
+|--------------------------------------------|-----------------------------------------------|
+| `VolumeControl/Localization`               | Translations for the main application.        |
+| `VolumeControl.HotkeyActions/Localization` | Translations for the built-in hotkey actions. |
 
 Translation configs are JSON *(or YAML)* files that contain the translated strings for a language. Don't worry if you aren't familiar with JSON files, you don't actually need to know anything about them to follow this guide.  
 
