@@ -1,6 +1,7 @@
 This is intended as an in-depth guide for new translation contributors. It covers the entire process of editing existing translations, creating new ones, forking the repository, and submitting a pull request to get your contribution included in the project.
 
-For more information on the C# library that Volume Control uses to implement localization support, see the documentation for [CodingSeb.Localization](https://github.com/codingseb/Localization).
+For more information on translation config syntax & how localization support works, see the documentation for [radj307.Localization](https://github.com/radj307/Localization).
+
 
 # Getting Started
 
@@ -19,6 +20,8 @@ This is the easiest way for a beginner to get started.
  5. Take note of the locations of the `VolumeControl/Localization` & `VolumeControl.HotkeyActions/Localization` directories.  
     ![](https://i.imgur.com/xHXpDVB.png)
 
+Before you start writing anything, you should know a bit about how Volume Control's translation configs are structured. Skim through the next section to learn more.
+
 # File Format
 
 | Directory                                  | Description                                   | File Naming Convention               |
@@ -26,11 +29,10 @@ This is the easiest way for a beginner to get started.
 | `VolumeControl/Localization`               | Translations for the main application.        | `<LOCALE_ID>.loc.json`               |
 | `VolumeControl.HotkeyActions/Localization` | Translations for the built-in hotkey actions. | `<LOCALE_ID>-HotkeyActions.loc.json` |
 
-Translation configs are in JSON format. Don't worry if you aren't familiar with JSON files, you don't need to know anything about them to provide translations if you follow this guide.  
-
-Each translation config file should contain translated strings for exactly **ONE** (1) language. Don't define multiple languages in the same file!
+Translation configs are JSON *(or YAML)* files that contain the translated strings for a language. Don't worry if you aren't familiar with JSON files, you don't actually need to know anything about them to follow this guide.  
 
 **User-Created Addons** can also define translations. This is discussed in more detail [in the addon development guide](https://radj307.github.io/volume-control/html/md_docs__addon_development.html).
+
 
 ## File Naming Conventions
 
@@ -39,29 +41,75 @@ If you're unsure, or just double-checking, you can find the code associated with
 
 For example, the locale ID of English is `en`, so the `en.loc.json` file contains translations for the English language.
 
-**Hotkey Action Translation Configs** must be named `<LOCALE_ID>-HotkeyActions.loc.json`, where `<LOCALE_ID>` is the same 2-character language code as the one discussed above. This naming convention also applies to translation configs in third-party addons.
+**Hotkey Action Translation Configs** must be named `<LOCALE_ID>-HotkeyActions.loc.json`, where `<LOCALE_ID>` is the same 2-character language code as the one discussed above. This naming convention also applies to translation configs in third-party addons, except `HotkeyActions` is replaced with the name of the addon assembly.
 
 
-## String "Paths"
+## Translation Keys
 
-Each translated [string](https://en.wikipedia.org/wiki/String_(computer_science)) used by Volume Control is accessed via a **PATH** that corresponds to the structure of the translation config file. These paths are named and organized in such a way as to *(loosely)* represent the underlying XAML code that defines the structure of the window.  
-**These path names MUST be in English and cannot be changed!**
+A *key* is a string associated with a *value*. In the following example, `MainWindow` is a key, and `Hello World!` is a value.
+```json
+"MainWindow": "Hello World!"
+```
+Values can be either strings like `"Hello World!"`, or containers with subkeys like in the following example:
+```json
+"MainWindow": {
+  "Text1": "Hello"
+  "Text2": "World!"
+}
+```
+Multiple keys are combined to specify which string to get from a translation config. For example, the value of `MainWindow.Text1` is `Hello`, while the value of `MainWindow.Text2` is `World!`.  
+When Volume Control requests a translated string, it expects a key with a specific (English) name. The value is what determines the actual text that is displayed.  
+***Do not change the names of keys or Volume Control will not be able to find them!***
 
-For example, the path `VolumeControl.MainWindow.CaptionBar.Title.Content` refers to the window title:  
-![](https://i.imgur.com/w05XhDN.png)  
-and appears in the translation config as a series of nested JSON objects with a JSON string value in it:  
-![](https://i.imgur.com/nl4rV6L.png)  
+## Translation Config Syntax
 
-Translated strings are provided as JSON string values in the format `"<LANGUAGE_NAME>": "<STRING>"`, where `<STRING>` is the translated string and `<LANGUAGE_NAME>` is the language name shown in the settings tab:  
-![](https://i.imgur.com/3IzCcNv.png)  
+*Syntax* refers to a certain expected pattern of words, symbols, and/or phrases. Volume Control supports 2 different syntaxes in JSON & YAML translation configs:
+- Single-Language
+- Multi-Language
 
-> Language names **MUST** be consistent throughout the entire file! Any translated strings defined with a typo in the language name will be interpreted as a seperate language.  
-> For this reason, it is **HIGHLY** recommended to use the Find & Replace feature *(CTRL+F ➔ Click on the arrow icon)* instead of typing the name every time:  
-> ![](https://i.imgur.com/ySNkurc.png)
+**Single-Language** syntax supports 1 language per file, where the language name is determined by the `$LanguageName` special key. The following example defines a language named `English (US/CA)` with a single translated string, `Hello World!`, with the key `MainWindow.Text`.
+```json
+{
+  "$LanguageName": "English (US/CA)",
+  "MainWindow": {
+    "Text": "Hello World!"
+  }
+}
+```
+**Multi-Language** syntax is more verbose and can support any number of languages in the same file. The following example is equivalent to the previous one:
+```json
+{
+  "MainWindow": {
+    "Text": {
+      "English (US/CA)": "Hello World!"
+    }
+  }
+}
+```
+When using multi-language syntax, special care must be taken to ensure that all of the language name keys are identical. Incorrectly-spelled keys will be interpreted as separate languages.
 
-If you follow the instructions in this guide, you won't need to worry about the actual structure of the translation config file beyond ensuring it matches the structure of `en.loc.json`.  
+> ### ⚠️ Note
+> If you choose to use multi-language syntax, **do not define multiple languages in the same file!** This is to make maintenance easier if something ever needs to be changed in the future.
 
-# Edit an Existing Translation
+
+# Debugging Translations
+
+Volume Control can write warning messages to the log when a translation is requested, but couldn't be found for the current language.  
+To enable this feature, open [`VolumeControl.json`](https://github.com/radj307/volume-control/wiki/Where-are-the-Config-&-Log-Files%3F) in a text editor and change the following line:  
+```json
+  "LogMissingTranslations": true,
+```
+Messages will appear when a translation is displayed in the UI, so if you're debugging a translation that appears on the **Settings** tab, switch to the Settings tab to trigger the log message. Here's an example of some missing translation log messages:
+```
+23:49:38:000  [WARN]      [LocalizationHelper] "English (US/CA)" is missing a translation for key "VolumeControl.ListNotification.Options.FadeIn.Tooltip"
+23:49:38:001  [WARN]      [LocalizationHelper] "English (US/CA)" is missing a translation for key "VolumeControl.ListNotification.Options.FadeOut.Tooltip"
+                                                ^^^^^^^^^^^^^^^                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                 Language Name                                                   Missing Translation Key
+```
+Not all missing translations are a cause for concern, however. The English translation deliberately leaves out some translations for things like certain tooltips & keyboard key names when the additional information isn't needed by English-speaking users. These are available for other languages that may require more context, or have very long words that can interfere with the application's appearance.
+
+
+# How to Edit an Existing Translation
 
 Open the translation config file *(found in `VolumeControl/Localization`)* associated with the translation you want to modify, then proceed to [Add a Missing Translated String](#add-a-missing-translated-string) or [Change an Existing Translated String](#change-an-existing-translated-string).  
 Removing a translated string is fairly self-explanatory; simply delete the sections you want to remove from your translation config file.
@@ -77,7 +125,7 @@ Removing a translated string is fairly self-explanatory; simply delete the secti
  1. Find the string you want to change. *(CTRL+F)*
  2. Replace the string with the new translated string.
 
-# Create a New Translation
+# How to Create a New Translation
 
 There are 3 main steps to creating a new translation. Each step is described in detail below.  
  1. [Create a new translation config for the main application.](#step-1-create-a-new-translation-config-for-the-main-application)
