@@ -2,9 +2,10 @@ This is intended as an in-depth guide for new translation contributors. It cover
 
 For more information on translation config syntax & how localization support works, see the documentation for [radj307.Localization](https://github.com/radj307/Localization).
 
-# Localization.Editor
+# Localization.Editor (WIP)
 
-You can use the *(work-in-progress)* [Localization.Editor](https://github.com/radj307/Localization.Editor) application to edit & create translation configs with a GUI instead of editing the files in a text editor.
+You can use the [Localization.Editor](https://github.com/radj307/Localization.Editor) application to edit & create translation configs with a GUI instead of editing the files in a text editor.  
+It is still in early development. Feedback is appreciated, and can be submitted on the issues page of that repository.
 
 
 # Getting Started
