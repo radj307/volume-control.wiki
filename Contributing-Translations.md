@@ -10,8 +10,6 @@ It is still in early development. Feedback is appreciated, and can be submitted 
 
 # Getting Started
 
-This is the easiest way for a beginner to get started.
-
  1. Log in to Github and navigate to the [Volume Control](https://github.com/radj307/volume-control) repository in your browser.
  2. Click the **Fork** button.  
     ![](https://i.imgur.com/1bFwA6V.png)  
