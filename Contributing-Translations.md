@@ -67,10 +67,10 @@ When Volume Control requests a translated string, it expects a key with a specif
 ## Translation Config Syntax
 
 *Syntax* refers to a certain expected pattern of words, symbols, and/or phrases. Volume Control supports 2 different syntaxes in JSON & YAML translation configs:
-- Single-Language
-- Multi-Language
 
-**Single-Language** syntax supports 1 language per file, where the language name is determined by the `$LanguageName` special key. The following example defines a language named `English (US/CA)` with a single translated string, `Hello World!`, with the key `MainWindow.Text`.
+#### Single-Language Syntax
+
+Supports 1 language per file, where the language name is determined by the special `$LanguageName` key. The following example defines a language named `English (US/CA)` with a single translated string, `Hello World!`, with the key `MainWindow.Text`.
 ```json
 {
   "$LanguageName": "English (US/CA)",
@@ -79,7 +79,10 @@ When Volume Control requests a translated string, it expects a key with a specif
   }
 }
 ```
-**Multi-Language** syntax is more verbose and can support any number of languages in the same file. The following example is equivalent to the previous one:
+
+#### Multi-Language Syntax
+
+More verbose and can support any number of languages in the same file. This example is equivalent to the single-language syntax example:
 ```json
 {
   "MainWindow": {
@@ -91,7 +94,7 @@ When Volume Control requests a translated string, it expects a key with a specif
 ```
 When using multi-language syntax, special care must be taken to ensure that all of the language name keys are identical. Incorrectly-spelled keys will be interpreted as separate languages.
 
-> ### ⚠️ Note
+> ##### ⚠️ Note
 > If you choose to use multi-language syntax, **do not define multiple languages in the same file!** This is to make maintenance easier if something ever needs to be changed in the future.
 
 
