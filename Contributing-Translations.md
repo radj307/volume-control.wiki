@@ -19,7 +19,7 @@ It is still in early development. Feedback is appreciated, and can be submitted 
     
     If it doesn't open automatically, you can find your fork at this URL:  
     `https://github.com/<YOUR_GITHUB_USERNAME>/volume-control`  
- 4. When you have your fork of the repo open in your browser, press the period key (`.`/`>`) to open Github's browser-based version of VS Code *(referred to from here on as the "editor")*.
+ 4. When you have your fork of the repo open in your browser, press the period key (`.`/`>`) to open Github's browser-based version of VS Code.
  5. Take note of the locations of the `VolumeControl/Localization` & `VolumeControl.HotkeyActions/Localization` directories.  
     ![](https://i.imgur.com/xHXpDVB.png)
 
