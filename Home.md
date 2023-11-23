@@ -1,1 +1,5 @@
-The Volume Control wiki has moved to [Github Pages](https://radj307.github.io/volume-control).  
+# Volume Control Wiki
+
+Check out the panel to the right to browse the wiki.
+
+See the [Github Pages](https://radj307.github.io/volume-control) site for SDK documentation & an addon development guide.
